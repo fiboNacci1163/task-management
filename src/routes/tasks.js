@@ -57,4 +57,35 @@ router.get("/task/:id", (req, res) => {
   res.json(task);
 });
 
+router.post("/tasks", (req, res) => {
+  try {
+    const { title } = req.body;
+
+    if (!title || typeof title !== "string" || title.trim().length === 0) {
+      return res.status(400).json({
+        error: "Title is required and must be a non-empty string",
+      });
+    }
+
+    const newTask = {
+      id: Date.now(),
+      title: title.trim(),
+      completed: false,
+      priority: "medium",
+      createdAt: new Date(),
+    };
+
+    tasks.push(newTask);
+
+    res.status(201).json({
+      success: true,
+      data: newTask,
+    });
+  } catch (error) {
+    res.status(500).json({
+      error: "Internal server error",
+    });
+  }
+});
+
 module.exports = router;
